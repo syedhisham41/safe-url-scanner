@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Safe URL Scanner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin: 40px 0 20px 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: #333;
+        }
+
+        p.subtitle {
+            margin-top: 10px;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        main {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #007BFF;
+        }
+
+        button {
+            padding: 12px;
+            font-size: 1rem;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .result.safe {
+            background-color: #28a745;
+        }
+
+        .result.dangerous {
+            background-color: #dc3545;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Safe URL Scanner</h1>
+        <p class="subtitle">Check if a URL is safe before visiting</p>
+    </header>
+
+    <main>
+        <form action="/scan" method="post" th:object="${scanRequest}">
+            <input type="text" th:field="*{url}" placeholder="Enter URL" />
+            <button type="submit">Scan URL</button>
+        </form>
+
+        <div th:if="${result}" class="result" 
+             th:classappend="${result == 'SAFE'} ? ' safe' : ' dangerous'">
+            Result: <span th:text="${result}"></span>
+        </div>
+    </main>
+
+    <footer>
+        <p>Created by <a href="https://www.linkedin.com/in/syedhisham41" target="_blank">Said Hisham</a></p>
+        <p>Source code on <a href="https://github.com/safe-url-scanner" target="_blank">GitHub</a></p>
+    </footer>
+</body>
+</html>
